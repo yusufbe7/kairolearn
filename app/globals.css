@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  *:focus-visible { outline: 2px solid rgba(147, 171, 255, 0.6); outline-offset: 2px; border-radius: 8px; }
+  ::placeholder { color: #5e636c; }
+}
+
+@layer components {
+  /* Orqa fondagi juda yumshoq yorug'lik — hamma narsaning ortida turadi */
+  .ambient {
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(900px 520px at 16% -10%, rgba(147, 171, 255, 0.08), transparent 62%),
+      radial-gradient(720px 440px at 88% 2%, rgba(182, 156, 255, 0.05), transparent 60%);
+  }
+
+  /* Barcha kartalar uchun yagona sirt. Yangi "card" yozish o'rniga shuni ishlating. */
+  .surface {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.026), rgba(255, 255, 255, 0.01));
+    border: 1px solid theme("colors.border");
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+  }
+  .surface-lift { transition: border-color 0.2s, transform 0.2s; }
+  .surface-lift:hover { border-color: theme("colors.border-strong"); transform: translateY(-1px); }
+
+  .chip {
+    @apply inline-flex h-8 cursor-pointer items-center gap-[7px] rounded-[9px] border border-border bg-white/[0.025] px-3 text-[12.5px] text-muted-foreground transition-colors;
+  }
+  .chip:hover { @apply border-border-strong text-foreground; }
+  .chip[data-on="true"] { @apply border-brand/35 bg-brand/10 text-foreground; }
+
+  .nav-item {
+    @apply flex h-[34px] w-full items-center gap-2.5 rounded-[9px] border border-transparent px-2.5 text-left text-[13px] text-muted-foreground transition-all;
+  }
+  .nav-item:hover { @apply bg-white/[0.035] text-foreground; }
+  .nav-item[data-active="true"] {
+    @apply border-brand/15 bg-brand/[0.09] text-foreground;
+    box-shadow: 0 0 22px -8px rgba(147, 171, 255, 0.45);
+  }
+  .nav-item[data-active="true"] svg { @apply text-brand; }
+
+  .h1 { @apply text-[26px] font-semibold leading-tight tracking-[-0.022em]; }
+  .h2 { @apply text-[15px] font-semibold tracking-[-0.01em]; }
+  .eyebrow { @apply text-[11px] font-medium uppercase tracking-[0.16em] text-dim; }
+
+  .row-hover { @apply transition-colors hover:bg-white/[0.022]; }
+
+  .skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,.03), rgba(255,255,255,.075), rgba(255,255,255,.03));
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-lg;
+  }
+
+  /* Dars matni: uzun o'quv kontenti uchun o'qishga qulay tipografiya */
+  .prose-lesson { @apply text-[15px] leading-[1.75] text-muted-foreground; }
+  .prose-lesson h3 { @apply mt-9 text-[17px] font-semibold tracking-[-0.015em] text-foreground; }
+  .prose-lesson h3:first-child { @apply mt-0; }
+  .prose-lesson p { @apply mt-3.5; }
+  .prose-lesson ul { @apply mt-3.5 flex flex-col gap-2 pl-5; }
+  .prose-lesson li { @apply list-disc marker:text-dim; }
+  .prose-lesson strong { @apply font-medium text-foreground; }
+  .prose-lesson code {
+    @apply rounded-[5px] border border-border bg-white/[0.04] px-[5px] py-[1px] font-mono text-[12.5px] text-foreground;
+  }
+
+  /* ──────────────────────────────────────────────────────────────
+     3D qatlam — faqat dashboard va hero uchun.
+     Qoida: chuqurlik rang bilan emas, yorug'lik + soya bilan beriladi.
+     ────────────────────────────────────────────────────────────── */
+
+  /* Ota element: bolalariga perspektiva beradi */
+  .scene { perspective: 1400px; perspective-origin: 50% 18%; }
+
+  /* Sichqoncha ortidan egiladigan karta. Burchaklarni JS CSS-var orqali yozadi. */
+  .tilt {
+    --rx: 0deg; --ry: 0deg; --tz: 0px; --mx: 50%; --my: 50%;
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(var(--tz));
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+  /* Kursor ustida turganda kechikishsiz kuzatadi, ketganda yumshoq qaytadi */
+  .tilt[data-tracking="true"] { transition: transform 0.08s linear; }
+  .tilt > * { transform-style: preserve-3d; }
+
+  /* Bolalarni sahna ichida oldinga chiqarish (z-index emas — haqiqiy Z o'qi) */
+  .lift-1 { transform: translateZ(14px); }
+  .lift-2 { transform: translateZ(30px); }
+  .lift-3 { transform: translateZ(52px); }
+
+  /* Fizik sirt: yuqoridan tushgan yorug'lik, pastda qalinlik, ostida soya */
+  .card-3d {
+    position: relative;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.014) 34%, rgba(255, 255, 255, 0) 64%),
+      linear-gradient(180deg, #0E1015, #090A0D);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.09),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+      0 1px 2px rgba(0, 0, 0, 0.6),
+      0 14px 28px -14px rgba(0, 0, 0, 0.9),
+      0 40px 72px -36px rgba(0, 0, 0, 0.95);
+    transition: box-shadow 0.4s, border-color 0.4s;
+  }
+  /* Kursor turgan nuqtada aks etgan yorug'lik */
+  .card-3d::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    pointer-events: none; opacity: 0; transition: opacity 0.35s;
+    background: radial-gradient(360px circle at var(--mx) var(--my), rgba(147, 171, 255, 0.11), transparent 46%);
+  }
+  .tilt[data-tracking="true"] .card-3d::after { opacity: 1; }
+  .tilt[data-tracking="true"] .card-3d {
+    border-color: rgba(255, 255, 255, 0.13);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+      0 2px 4px rgba(0, 0, 0, 0.6),
+      0 26px 46px -18px rgba(0, 0, 0, 0.95),
+      0 60px 96px -40px rgba(147, 171, 255, 0.18);
+  }
+
+  /* Ikonka turadigan ko'tarilgan tugma-poydevor */
+  .plinth {
+    @apply grid h-10 w-10 place-items-center rounded-xl;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.025));
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.45),
+      0 6px 14px -6px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Ufqqa ketuvchi to'r — hero ostidagi "pol" */
+  .grid-floor {
+    background-image:
+      linear-gradient(rgba(147, 171, 255, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(147, 171, 255, 0.16) 1px, transparent 1px);
+    background-size: 48px 48px;
+    transform: perspective(460px) rotateX(66deg);
+    transform-origin: bottom center;
+    -webkit-mask-image: linear-gradient(to top, #000, transparent 76%);
+    mask-image: linear-gradient(to top, #000, transparent 76%);
+  }
+
+  /* Hero ortidagi sekin suzuvchi rangli bulut */
+  .aurora { filter: blur(56px); animation: drift 18s ease-in-out infinite; }
+
+  .float-slow { animation: float 7s ease-in-out infinite; }
+
+  /*
+     Orbita halqalari. Burilish burchagi keyframe ichida turadi — agar
+     `transform` ni inline yozsak, animatsiya uni butunlay bosib ketardi.
+  */
+  .orbit-a { animation: orbit-a 16s linear infinite; }
+  .orbit-b { animation: orbit-b 11s linear infinite; }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
+  .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 8px; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(3%, -4%, 0) scale(1.08); }
+  66% { transform: translate3d(-3%, 3%, 0) scale(0.95); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes orbit-a {
+  from { transform: rotateX(72deg) rotateZ(0deg); }
+  to { transform: rotateX(72deg) rotateZ(360deg); }
+}
+
+@keyframes orbit-b {
+  from { transform: rotateX(60deg) rotateZ(360deg); }
+  to { transform: rotateX(60deg) rotateZ(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
