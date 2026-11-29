@@ -4,7 +4,17 @@ import { ProgressBar } from "./progress-bar";
 import { DifficultyBadge } from "./badges";
 import type { Course } from "@/types/learn";
 
-export function CourseCard({ course }: { course: Course }) {
+export function CourseCard({
+  course,
+  progress = course.progress,
+  order,
+}: {
+  course: Course;
+  /** O'quvchining haqiqiy progressi; berilmasa kursdagi qiymat. */
+  progress?: number;
+  /** Yo'ldagi tartib raqami. */
+  order?: number;
+}) {
   return (
     <Link
       href={`/courses/${course.slug}`}
@@ -12,6 +22,11 @@ export function CourseCard({ course }: { course: Course }) {
     >
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-[16px] font-semibold tracking-[-0.015em]">
+          {order !== undefined && (
+            <span className="mr-2 font-mono text-[12px] font-normal text-dim">
+              {String(order).padStart(2, "0")}
+            </span>
+          )}
           {course.title}
         </h3>
         <DifficultyBadge level={course.difficulty} />
@@ -38,12 +53,12 @@ export function CourseCard({ course }: { course: Course }) {
 
       <div className="mt-auto pt-5">
         <ProgressBar
-          value={course.progress}
-          tone={course.progress === 100 ? "muted" : "brand"}
+          value={progress}
+          tone={progress === 100 ? "muted" : "brand"}
         />
         <div className="mt-2 flex justify-between text-[11.5px]">
           <span className="text-dim">{course.tags.join(" · ")}</span>
-          <span className="text-muted-foreground">{course.progress}%</span>
+          <span className="text-muted-foreground">{progress}%</span>
         </div>
       </div>
     </Link>

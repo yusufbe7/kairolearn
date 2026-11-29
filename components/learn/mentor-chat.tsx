@@ -85,7 +85,7 @@ export function MentorChat() {
                     <div className="mt-5">
                       <div className="flex items-center gap-2 text-xs text-muted-foreground">
                         <Sparkles size={14} className="text-violet" />
-                        Kairo AI · Astra 6
+                        Repoly AI · Astra 6
                       </div>
                       {t.warning && (
                         <p className="mt-3 text-xs text-warning">{t.warning}</p>

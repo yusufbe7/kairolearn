@@ -7,11 +7,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Kairo Learn — Build your skills. Build real software.",
-    template: "%s · Kairo Learn",
+    default: "Repoly — Backend Developer bo'lish yo'li",
+    template: "%s · Repoly",
   },
   description:
-    "From first principles to production. Shaxsiy developer o'quv tizimi.",
+    "Node.js, NestJS, PostgreSQL, Redis, Kafka, Docker va Vue/Nuxt: vakansiya talablari bo'yicha 74 ta amaliy dars.",
 };
 
 export const viewport: Viewport = {

@@ -1,13 +1,12 @@
 /**
- * Kairo Learn belgisi.
+ * Repoly belgisi.
  *
- * Geometrik "K": bitta vertikal ustun va undan chiqadigan ikki nur.
- * Nurlar yuqoriga qarab ochiladi — o'sish va yo'nalish hissi beradi.
+ * Geometrik "R": vertikal ustun, yuqoridagi yarim aylana va pastga ketadigan oyoq.
  * `id` bir sahifada bir nechta belgi bo'lsa gradient id larini ajratib turadi.
  */
-export function KairoMark({
+export function RepolyMark({
   size = 24,
-  id = "kairo",
+  id = "repoly",
   className,
 }: {
   size?: number;
@@ -62,14 +61,14 @@ export function KairoMark({
       <g strokeLinecap="round" strokeLinejoin="round">
         {/* Ustun */}
         <path d="M30 18 V82" stroke={`url(#${g("stem")})`} strokeWidth="13" />
-        {/* Yuqoriga ochiladigan nur */}
-        <path d="M41 51 L76 20" stroke={`url(#${g("up")})`} strokeWidth="13" />
-        {/* Pastga ketadigan nur */}
+        {/* Yuqoridagi yarim aylana */}
         <path
-          d="M44 49 L79 82"
-          stroke={`url(#${g("down")})`}
+          d="M30 18 H54 A16 16 0 0 1 54 50 H40"
+          stroke={`url(#${g("up")})`}
           strokeWidth="13"
         />
+        {/* Pastga ketadigan oyoq */}
+        <path d="M50 54 L76 82" stroke={`url(#${g("down")})`} strokeWidth="13" />
       </g>
     </svg>
   );

@@ -27,7 +27,7 @@ export function BottomNav() {
           <Link
             key={item.href}
             href={item.href}
-            aria-label="Kairo AI"
+            aria-label="Repoly AI"
             className="-mt-1 flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground"
           >
             <Sparkles size={19} />

@@ -1,21 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowRight,
-  BookOpen,
-  Boxes,
-  CircleCheck,
-  CircleDashed,
-  Clock,
-  Lock,
-  Play,
-} from "lucide-react";
+import { BookOpen, Boxes, Clock } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
-import { Button } from "@/components/ui/button";
-import { ProgressBar } from "@/components/learn/progress-bar";
 import { DifficultyBadge } from "@/components/learn/badges";
-import { COURSES, findCourse, flatLessons } from "@/data/courses";
-import { cn } from "@/lib/utils";
+import {
+  ContinueButton,
+  CourseProgress,
+  LessonStatusIcon,
+  NextStep,
+  SectionCount,
+} from "@/components/learn/course-live";
+import { COURSES, findCourse } from "@/data/courses";
 import type { Lesson } from "@/types/learn";
 
 /** Barcha kurslar oldindan generatsiya qilinadi — sahifalar tez ochiladi. */
@@ -33,26 +28,14 @@ export default async function CoursePage({
   const course = findCourse(slug);
   if (!course) notFound();
 
-  const lessons = flatLessons(course);
-  const nextLesson =
-    lessons.find((l) => l.status === "in-progress") ??
-    lessons.find((l) => l.status !== "completed");
-
   return (
     <div className="animate-fade-up">
       <PageHeader
-        eyebrow="Course"
+        eyebrow="Kurs"
         title={course.title}
         description={course.subtitle}
       >
-        {nextLesson && (
-          <Button variant="primary" asChild>
-            <Link href={`/courses/${course.slug}/${nextLesson.id}`}>
-              <Play size={14} />
-              Davom ettirish
-            </Link>
-          </Button>
-        )}
+        <ContinueButton course={course} />
       </PageHeader>
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -66,13 +49,10 @@ export default async function CoursePage({
                   </span>
                   <h2 className="text-[14.5px] font-medium">{section.title}</h2>
                 </div>
-                <span className="text-[11.5px] text-dim">
-                  {
-                    section.lessons.filter((l) => l.status === "completed")
-                      .length
-                  }
-                  /{section.lessons.length}
-                </span>
+                <SectionCount
+                  courseSlug={course.slug}
+                  lessonIds={section.lessons.map((l) => l.id)}
+                />
               </div>
 
               <div className="flex flex-col">
@@ -93,11 +73,11 @@ export default async function CoursePage({
             <div className="eyebrow">Kurs haqida</div>
             <div className="mt-3.5 flex flex-col gap-3">
               <Row
-                label="Difficulty"
+                label="Daraja"
                 value={<DifficultyBadge level={course.difficulty} />}
               />
               <Row
-                label="Estimated"
+                label="Taxminiy vaqt"
                 value={
                   <span className="flex items-center gap-1.5 text-[13px]">
                     <Clock size={12} className="text-dim" />
@@ -106,7 +86,7 @@ export default async function CoursePage({
                 }
               />
               <Row
-                label="Lessons"
+                label="Darslar"
                 value={
                   <span className="flex items-center gap-1.5 text-[13px]">
                     <BookOpen size={12} className="text-dim" />
@@ -115,7 +95,7 @@ export default async function CoursePage({
                 }
               />
               <Row
-                label="Projects"
+                label="Loyihalar"
                 value={
                   <span className="flex items-center gap-1.5 text-[13px]">
                     <Boxes size={12} className="text-dim" />
@@ -125,37 +105,12 @@ export default async function CoursePage({
               />
             </div>
 
-            <div className="mt-5 border-t border-border pt-4">
-              <div className="flex justify-between text-[12px]">
-                <span className="text-dim">Progress</span>
-                <span className="text-foreground">{course.progress}%</span>
-              </div>
-              <ProgressBar value={course.progress} className="mt-2.5" />
-            </div>
+            <CourseProgress course={course} />
           </div>
 
           <div className="surface p-5">
             <div className="eyebrow">Keyingi qadam</div>
-            {nextLesson ? (
-              <>
-                <p className="mt-3 text-[13.5px] font-medium">
-                  {nextLesson.title}
-                </p>
-                <p className="mt-1 text-[12px] text-dim">
-                  {nextLesson.minutes} daqiqa
-                </p>
-                <Button size="sm" className="mt-4 w-full" asChild>
-                  <Link href={`/courses/${course.slug}/${nextLesson.id}`}>
-                    Boshlash
-                    <ArrowRight size={13} />
-                  </Link>
-                </Button>
-              </>
-            ) : (
-              <p className="mt-3 text-[13px] text-muted-foreground">
-                Kurs to'liq yakunlangan.
-              </p>
-            )}
+            <NextStep course={course} />
           </div>
         </aside>
       </div>
@@ -170,33 +125,17 @@ function LessonRow({
   lesson: Lesson;
   courseSlug: string;
 }) {
-  const Icon =
-    lesson.status === "completed"
-      ? CircleCheck
-      : lesson.status === "locked"
-        ? Lock
-        : CircleDashed;
-  const tone =
-    lesson.status === "completed"
-      ? "text-success"
-      : lesson.status === "locked"
-        ? "text-dim"
-        : "text-brand";
-
   return (
     <Link
       href={`/courses/${courseSlug}/${lesson.id}`}
-      className={cn(
-        "row-hover flex items-center gap-3 border-b border-border px-5 py-3 last:border-b-0",
-        lesson.status === "locked" && "opacity-60",
-      )}
+      className="row-hover flex items-center gap-3 border-b border-border px-5 py-3 last:border-b-0"
     >
-      <Icon size={15} className={cn("shrink-0", tone)} />
+      <LessonStatusIcon courseSlug={courseSlug} lessonId={lesson.id} />
       <span className="min-w-0 flex-1 truncate text-[13.5px]">
         {lesson.title}
       </span>
       <span className="hidden shrink-0 text-[11.5px] text-dim sm:block">
-        {lesson.kind === "theory" ? "Theory" : "Practice"}
+        {lesson.kind === "theory" ? "Nazariya" : "Amaliyot"}
       </span>
       <span className="w-14 shrink-0 text-right text-[11.5px] text-dim">
         {lesson.minutes} min

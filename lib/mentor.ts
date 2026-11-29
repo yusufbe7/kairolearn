@@ -1,5 +1,5 @@
 /**
- * Kairo AI — mock mentor.
+ * Repoly AI — mock mentor.
  *
  * Backend hali yo'q, shuning uchun javoblar shu yerda yozilgan. Muhimi —
  * javob tuzilmasi: oddiy tushuntirish → texnik tushuntirish → kod →
@@ -116,7 +116,7 @@ const DEFAULT_ANSWER: MentorAnswer = {
     },
     {
       heading: "Hayotiy misol",
-      body: "Shu tushuncha sizning loyihalaringizda (Kairo, ScanList) qayerda uchrashini ko'rsataman.",
+      body: "Shu tushuncha sizning loyihalaringizda (Repoly, ScanList) qayerda uchrashini ko'rsataman.",
     },
     {
       heading: "Amaliy topshiriq",

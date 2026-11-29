@@ -1,11 +1,15 @@
 "use client";
 import { BookOpen, Clock3, Flame, RotateCcw, Target } from "lucide-react";
 import { useLearning } from "@/lib/learning-store";
-import { COURSES, flatLessons } from "@/data/courses";
-export function LiveProgress() {
+import { coursesForLanguage, flatLessons } from "@/lib/course-utils";
+import type { Course } from "@/types/learn";
+export function LiveProgress({ courses }: { courses: Course[] }) {
   const s = useLearning();
   if (!s.ready) return <div className="skeleton h-80" />;
-  const total = COURSES.reduce((n, c) => n + flatLessons(c).length, 0),
+  const mine = coursesForLanguage(courses, s.language),
+    ids = new Set(mine.flatMap((c) => flatLessons(c).map((l) => `${c.slug}/${l.id}`))),
+    doneCount = s.completed.filter((id) => ids.has(id)).length,
+    total = ids.size,
     today = new Date(),
     days = Array.from({ length: 7 }, (_, i) => {
       const d = new Date(today);
@@ -20,7 +24,7 @@ export function LiveProgress() {
       };
     }),
     max = Math.max(...days.map((x) => x.minutes), 30),
-    pct = Math.round((s.completed.length / total) * 100);
+    pct = Math.round((doneCount / Math.max(total, 1)) * 100);
   return (
     <div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -32,7 +36,7 @@ export function LiveProgress() {
         <Stat
           icon={BookOpen}
           label="Darslar"
-          value={`${s.completed.length}/${total}`}
+          value={`${doneCount}/${total}`}
         />
         <Stat icon={Flame} label="Streak" value={`${s.streak} kun`} />
         <Stat icon={Target} label="Progress" value={`${pct}%`} />

@@ -2,7 +2,7 @@ import type { Config } from "tailwindcss";
 import animate from "tailwindcss-animate";
 
 /**
- * Kairo Learn design tokens.
+ * Repoly design tokens.
  *
  * Ranglar juda oz: fon deyarli qora, matn oq, chegaralar shaffof oq.
  * `brand` (muzli periwinkle) — faqat "progress / hozirgi holat" uchun.

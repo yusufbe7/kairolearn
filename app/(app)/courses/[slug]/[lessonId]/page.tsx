@@ -4,22 +4,26 @@ import {
   ArrowLeft,
   ArrowRight,
   BookMarked,
-  CircleCheck,
-  CircleDashed,
   Clock,
-  Lock,
   TriangleAlert,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { LessonStatusIcon } from "@/components/learn/course-live";
 import { CodeBlock } from "@/components/learn/code-block";
 import { CodeRunner, Quiz } from "@/components/learn/code-runner";
 import { LessonNotes } from "@/components/learn/lesson-notes";
 import { DifficultyBadge } from "@/components/learn/badges";
 import { ProgressBar } from "@/components/learn/progress-bar";
 import { LessonComplete } from "@/components/learn/lesson-complete";
-import { findCourse, flatLessons } from "@/data/courses";
+import { COURSES, findCourse, flatLessons } from "@/data/courses";
 import { findLesson } from "@/data/lessons";
 import { cn } from "@/lib/utils";
+
+/** 74 ta dars build vaqtida HTML qilib tayyorlanadi: sahifalar darhol ochiladi. */
+export function generateStaticParams() {
+  return COURSES.flatMap((course) =>
+    flatLessons(course).map((lesson) => ({ slug: course.slug, lessonId: lesson.id })),
+  );
+}
 
 export default async function LessonPage({
   params,
@@ -64,12 +68,6 @@ export default async function LessonPage({
               <div className="flex flex-col gap-0.5">
                 {section.lessons.map((item) => {
                   const active = item.id === lessonId;
-                  const Icon =
-                    item.status === "completed"
-                      ? CircleCheck
-                      : item.status === "locked"
-                        ? Lock
-                        : CircleDashed;
                   return (
                     <Link
                       key={item.id}
@@ -81,13 +79,12 @@ export default async function LessonPage({
                           : "text-dim hover:bg-white/[0.03] hover:text-muted-foreground",
                       )}
                     >
-                      <Icon
+                      <LessonStatusIcon
+                        courseSlug={course.slug}
+                        lessonId={item.id}
                         size={12}
-                        className={cn(
-                          "mt-[3px] shrink-0",
-                          item.status === "completed" && "text-success",
-                          active && "text-brand",
-                        )}
+                        active={active}
+                        className="mt-[3px]"
                       />
                       <span className="leading-snug">{item.title}</span>
                     </Link>
@@ -149,7 +146,7 @@ export default async function LessonPage({
 
           {lesson.keyConcepts.length > 0 && (
             <section className="mt-10">
-              <h2 className="h2">Key concepts</h2>
+              <h2 className="h2">Asosiy tushunchalar</h2>
               <dl className="mt-3.5 grid gap-2 sm:grid-cols-2">
                 {lesson.keyConcepts.map((concept) => (
                   <div key={concept.term} className="surface p-3.5">
@@ -167,7 +164,7 @@ export default async function LessonPage({
 
           {lesson.mistakes.length > 0 && (
             <section className="mt-10">
-              <h2 className="h2">Common mistakes</h2>
+              <h2 className="h2">Ko'p uchraydigan xatolar</h2>
               <div className="mt-3.5 flex flex-col gap-2">
                 {lesson.mistakes.map((mistake) => (
                   <div
@@ -194,7 +191,7 @@ export default async function LessonPage({
 
           {lesson.realWorld.length > 0 && (
             <section className="mt-10">
-              <h2 className="h2">Real-world usage</h2>
+              <h2 className="h2">Real loyihada</h2>
               <ul className="mt-3.5 flex flex-col gap-2.5">
                 {lesson.realWorld.map((use) => (
                   <li
@@ -210,7 +207,7 @@ export default async function LessonPage({
           )}
 
           <section className="mt-10">
-            <h2 className="h2">Challenge</h2>
+            <h2 className="h2">Amaliy mashq</h2>
             <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
               {lesson.challenge.prompt}
             </p>
@@ -225,7 +222,7 @@ export default async function LessonPage({
 
           {lesson.quiz.length > 0 && (
             <section className="mt-10">
-              <h2 className="h2">Mini quiz</h2>
+              <h2 className="h2">Mini test</h2>
               <div className="mt-3.5">
                 <Quiz questions={lesson.quiz} />
               </div>
@@ -292,18 +289,24 @@ export default async function LessonPage({
           <LessonNotes lessonId={lessonId} />
 
           <div className="surface p-4">
-            <div className="eyebrow">Resources</div>
+            <div className="eyebrow">Manbalar</div>
             <div className="mt-3 flex flex-col gap-2">
-              {["MDN — Generics", "TypeScript Handbook", "Type Challenges"].map(
-                (resource) => (
-                  <span
-                    key={resource}
-                    className="flex items-center gap-2 text-[12.5px] text-muted-foreground"
-                  >
-                    <BookMarked size={12} className="shrink-0 text-dim" />
-                    {resource}
-                  </span>
-                ),
+              {(lesson.resources ?? []).map((resource) => (
+                <a
+                  key={resource.url}
+                  href={resource.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-start gap-2 text-[12.5px] text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <BookMarked size={12} className="mt-[3px] shrink-0 text-dim" />
+                  {resource.label}
+                </a>
+              ))}
+              {!lesson.resources?.length && (
+                <span className="text-[12.5px] text-dim">
+                  Bu dars uchun manbalar hali qo'shilmagan.
+                </span>
               )}
             </div>
           </div>
