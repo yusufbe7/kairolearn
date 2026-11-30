@@ -110,6 +110,8 @@ export interface LessonContent {
     tests: TestCase[];
   };
   quiz: QuizQuestion[];
+  /** Darsdan keyin o'qish uchun rasmiy manbalar. */
+  resources?: { label: string; url: string }[];
   prev?: { id: string; title: string };
   next?: { id: string; title: string };
 }

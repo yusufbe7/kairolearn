@@ -25,7 +25,7 @@ export async function POST(request: Request) {
             {
               role: "system",
               content:
-                "Sen Kairo Learn senior dasturchi mentorsan. O'zbekcha javob ber. Faqat JSON qaytar: {intro:string,blocks:[{heading:string,body?:string,code?:string}]}. Javobda sodda izoh, texnik izoh, kod, real misol va vazifa bo'lsin.",
+                "Sen Repoly platformasining senior backend dasturchi mentorisan. O'zbekcha javob ber. Faqat JSON qaytar: {intro:string,blocks:[{heading:string,body?:string,code?:string}]}. Javobda sodda izoh, texnik izoh, kod, real misol va vazifa bo'lsin.",
             },
             { role: "user", content: message },
           ],

@@ -32,7 +32,7 @@ export function Onboarding() {
               <Sparkles size={18} />
             </span>
             <div>
-              <p className="eyebrow">Kairo Learn · {step}/3</p>
+              <p className="eyebrow">Repoly · {step}/3</p>
               <h1 className="mt-1 text-xl font-semibold">
                 O'quv yo'lingizni sozlaymiz
               </h1>

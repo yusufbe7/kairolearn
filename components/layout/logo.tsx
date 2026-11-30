@@ -1,4 +1,4 @@
-import { KairoMark } from "@/components/brand/mark";
+import { RepolyMark } from "@/components/brand/mark";
 
 export function Logo({
   size = 22,
@@ -11,10 +11,10 @@ export function Logo({
 }) {
   return (
     <span className="flex items-center gap-[9px]">
-      <KairoMark size={size + 4} id={id} />
+      <RepolyMark size={size + 4} id={id} />
       {showWordmark && (
         <span className="text-[15px] font-semibold tracking-[-0.02em]">
-          Kairo <span className="text-muted-foreground">Learn</span>
+          Repoly
         </span>
       )}
     </span>

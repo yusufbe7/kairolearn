@@ -34,7 +34,7 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     items: [
       { href: "/projects", label: "Projects", icon: Boxes },
       { href: "/knowledge", label: "Knowledge", icon: Library },
-      { href: "/assistant", label: "Kairo AI", icon: Sparkles },
+      { href: "/assistant", label: "Repoly AI", icon: Sparkles },
     ],
   },
   {

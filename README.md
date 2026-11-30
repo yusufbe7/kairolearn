@@ -1,13 +1,38 @@
-# Kairo Learn
+# Repoly
 
-**Build your skills. Build real software.**
-_From first principles to production._
+**Backend Developer (Node.js / NestJS) bo'lish yo'li.**
 
-Bitta developer uchun qurilgan shaxsiy "Developer Learning OS". Bu LMS yoki kurs bozori emas —
-o'z yo'l xaritangiz, kurslaringiz, amaliyotingiz va loyihalaringiz bitta joyda turadigan ish quroli.
+Node.js/NestJS backend vakansiyasi talablari asosida tuzilgan shaxsiy o'quv platformasi:
+12 kurs, 74 dars, taxminan 610 soat amaliyot bilan. Har bir dars nazariya, kod namunalari,
+asosiy tushunchalar, ko'p uchraydigan xatolar, real loyihadagi qo'llanilish, brauzerda
+ishlaydigan amaliy mashq (testlari bilan) va mini testdan iborat.
 
 Dizayn tizimi Kairo (kairohub.pro) dan olingan: deyarli qora fon, juda nozik chegaralar,
 faqat ikki urg'u rang (`brand` — periwinkle, `violet` — AI va mastery uchun).
+
+## Kurslar
+
+| # | Kurs | Darslar | Soat |
+| --- | --- | --- | --- |
+| 01 | Node.js va TypeScript asoslari | 8 | 60 |
+| 02 | REST API dizayni | 6 | 30 |
+| 03 | NestJS: arxitektura va amaliyot | 7 | 70 |
+| 04 | PostgreSQL, Prisma va TypeORM | 7 | 70 |
+| 05 | MongoDB va Redis | 6 | 45 |
+| 06 | Xavfsizlik, JWT va OAuth 2.0 | 7 | 50 |
+| 07 | Mikroservislar, RabbitMQ va Kafka | 6 | 60 |
+| 08 | Testlar va code review | 5 | 40 |
+| 09 | Docker, Git, CI/CD va monitoring | 7 | 50 |
+| 10 | WebSocket, to'lovlar va tashqi servislar | 5 | 40 |
+| 11 | Vue 3 va Nuxt 3 | 5 | 50 |
+| 12 | Performance, masshtab va production (yakuniy loyiha bilan) | 5 | 45 |
+
+Kontent `data/track/` da: har bir kurs bitta fayl, `defineCourse()` (`data/track/define.ts`)
+undan kurs tuzilmasi va dars sahifalarini yasaydi. Yangi dars qo'shish uchun kerakli
+bo'limga yangi obyekt qo'shish kifoya: id, oldingi/keyingi dars va darslar soni avtomatik.
+
+Dars matnlari faqat server komponentlarda import qilinadi va build vaqtida HTML'ga
+aylanadi; client komponentlar kurs tuzilmasini props orqali oladi.
 
 ---
 

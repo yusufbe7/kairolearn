@@ -22,7 +22,7 @@ import type { Skill, SkillCategory } from "@/types/learn";
 export function Roadmap() {
   const [filter, setFilter] = useState<"all" | string>("all");
   const [selected, setSelected] = useState<Skill>(
-    SKILL_CATEGORIES[0].skills[3],
+    SKILL_CATEGORIES[0].skills[0],
   );
 
   const categories =
@@ -38,7 +38,7 @@ export function Roadmap() {
           value={filter}
           onChange={setFilter}
           options={[
-            { value: "all", label: "All" },
+            { value: "all", label: "Hammasi" },
             ...SKILL_CATEGORIES.map((c) => ({ value: c.id, label: c.name })),
           ]}
         />
@@ -204,7 +204,7 @@ function SkillDetail({ skill }: { skill: Skill }) {
 
       <div className="mt-4 grid grid-cols-2 gap-3 border-y border-border py-4">
         <Fact label="Progress" value={`${skill.progress}%`} />
-        <Fact label="Estimated" value={`${skill.hours} soat`} />
+        <Fact label="Taxminiy vaqt" value={`${skill.hours} soat`} />
       </div>
 
       <div className="mt-4">

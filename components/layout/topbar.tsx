@@ -60,7 +60,7 @@ export function Topbar({ onOpenMenu }: { onOpenMenu?: () => void }) {
       <Button variant="brand" size="sm" asChild>
         <Link href="/assistant">
           <Sparkles size={14} />
-          <span className="hidden sm:inline">Kairo AI</span>
+          <span className="hidden sm:inline">Repoly AI</span>
         </Link>
       </Button>
     </header>

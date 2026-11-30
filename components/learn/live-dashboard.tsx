@@ -16,12 +16,9 @@ import {
   Trophy,
   Zap,
 } from "lucide-react";
-import {
-  allowedCourses,
-  LANGUAGE_LABEL,
-  useLearning,
-} from "@/lib/learning-store";
-import { COURSES, flatLessons } from "@/data/courses";
+import { LANGUAGE_LABEL, useLearning } from "@/lib/learning-store";
+import { coursesForLanguage, flatLessons } from "@/lib/course-utils";
+import type { Course } from "@/types/learn";
 import { ProgressBar } from "./progress-bar";
 import { Tilt } from "./tilt";
 import { OrbProgress } from "./orb-progress";
@@ -34,7 +31,7 @@ const LEVEL_LABEL: Record<string, string> = {
   advanced: "Yuqori",
 };
 
-export function LiveDashboard() {
+export function LiveDashboard({ courses: allCourses }: { courses: Course[] }) {
   const s = useLearning();
 
   /**
@@ -42,8 +39,7 @@ export function LiveDashboard() {
    * Pastdagi JSX faqat ko'rsatadi — hech qanday hisob yuritmaydi.
    */
   const m = useMemo(() => {
-    const allowed = allowedCourses(s.language);
-    const courses = COURSES.filter((c) => allowed.includes(c.slug));
+    const courses = coursesForLanguage(allCourses, s.language);
     const ids = new Set(s.completed);
 
     const pairs = courses.flatMap((c) =>
@@ -109,7 +105,7 @@ export function LiveDashboard() {
       rankPercent,
       remainingMinutes,
     };
-  }, [s.language, s.completed, s.activities, s.totalMinutes]);
+  }, [allCourses, s.language, s.completed, s.activities, s.totalMinutes]);
 
   if (!s.ready) return <DashboardSkeleton />;
 
@@ -520,7 +516,7 @@ function HeroStack({
                 <span className="h-2 w-2 rounded-full bg-white/15" />
               </div>
               <p className="text-dim">
-                <span className="text-brand">$</span> kairo run tests
+                <span className="text-brand">$</span> repoly run tests
               </p>
               <p className="text-success">✓ 4 passed · 0 failed</p>
             </div>

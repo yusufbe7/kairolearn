@@ -120,22 +120,4 @@ export const LANGUAGE_LABEL: Record<Language, string> = {
   typescript: "TypeScript",
   python: "Python",
 };
-export function allowedCourses(l: Language) {
-  return l === "python"
-    ? ["python-for-ai"]
-    : l === "typescript"
-      ? [
-          "master-typescript",
-          "javascript-deep-dive",
-          "react-in-depth",
-          "nextjs-production",
-          "node-foundations",
-        ]
-      : [
-          "javascript-deep-dive",
-          "master-typescript",
-          "react-in-depth",
-          "nextjs-production",
-          "node-foundations",
-        ];
-}
+

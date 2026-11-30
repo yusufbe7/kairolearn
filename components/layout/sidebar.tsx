@@ -17,7 +17,7 @@ export function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         href="/overview"
         className="px-2 pb-2.5 pt-1.5"
         onClick={onNavigate}
-        aria-label="Kairo Learn bosh sahifa"
+        aria-label="Repoly bosh sahifa"
       >
         <Logo />
       </Link>
