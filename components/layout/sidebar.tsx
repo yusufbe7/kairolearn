@@ -89,7 +89,7 @@ function LearnerCard({ onNavigate }: { onNavigate?: () => void }) {
       <ProgressBar value={progress} className="mt-3" />
       <div className="mt-1.5 flex items-center justify-between text-[11px] text-dim">
         <span>{progress}% umumiy</span>
-        <span>{learner.completed.length * 100} XP</span>
+        <span>{learner.xp} XP</span>
       </div>
     </Link>
   );

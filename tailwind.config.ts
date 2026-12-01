@@ -47,11 +47,17 @@ const config: Config = {
           "70%": { boxShadow: "0 0 0 10px rgba(147,171,255,0)" },
           "100%": { boxShadow: "0 0 0 0 rgba(147,171,255,0)" },
         },
+        shake: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "25%": { transform: "translateX(-4px)" },
+          "75%": { transform: "translateX(4px)" },
+        },
       },
       animation: {
         shimmer: "shimmer 1.2s linear infinite",
         "fade-up": "fade-up .35s cubic-bezier(.2,.8,.2,1) both",
         "pulse-ring": "pulse-ring 2.4s ease-out infinite",
+        shake: "shake .3s ease-in-out 2",
       },
     },
   },

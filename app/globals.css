@@ -167,6 +167,80 @@
   .orbit-b { animation: orbit-b 11s linear infinite; }
 
   .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* ---------- HUD (o'yin interfeysi) ---------- */
+  .hud-screen {
+    --hud: 94 200 255;
+    --hud-violet: 168 132 255;
+    background:
+      radial-gradient(1200px 600px at 50% 40%, rgba(40, 70, 160, 0.28), transparent 70%),
+      linear-gradient(rgba(94, 200, 255, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgba(94, 200, 255, 0.04) 1px, transparent 1px) 0 0 / 40px 40px,
+      #050915;
+  }
+  .hud-panel {
+    position: relative;
+    background: linear-gradient(180deg, rgba(14, 34, 78, 0.78), rgba(8, 18, 44, 0.82));
+    border: 1px solid rgba(94, 200, 255, 0.32);
+    box-shadow: 0 0 0 1px rgba(94, 200, 255, 0.06) inset, 0 0 24px rgba(60, 150, 255, 0.14), 0 0 40px rgba(94, 200, 255, 0.06) inset;
+    backdrop-filter: blur(10px);
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  }
+  .hud-title {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgb(150 220 255);
+    text-shadow: 0 0 12px rgba(94, 200, 255, 0.55);
+  }
+  .hud-label {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 10.5px;
+    color: rgba(160, 200, 240, 0.7);
+  }
+  .hud-chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-semibold;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    color: rgb(200 235 255);
+    background: rgba(20, 50, 110, 0.6);
+    border: 1px solid rgba(94, 200, 255, 0.35);
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  }
+  .hud-btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-[12.5px] font-semibold transition;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgb(210 240 255);
+    background: linear-gradient(180deg, rgba(40, 110, 220, 0.5), rgba(20, 60, 150, 0.5));
+    border: 1px solid rgba(94, 200, 255, 0.5);
+    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+  }
+  .hud-btn:hover:not(:disabled) { filter: brightness(1.25); box-shadow: 0 0 18px rgba(94, 200, 255, 0.45); }
+  .hud-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .hud-btn-success { background: linear-gradient(180deg, rgba(40, 170, 110, 0.55), rgba(20, 110, 70, 0.55)); border-color: rgba(110, 220, 160, 0.6); color: rgb(200 255 225); }
+  .hud-launch {
+    @apply inline-flex items-center justify-center px-14 py-4 text-[24px] font-bold transition;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    letter-spacing: 0.22em;
+    color: #eaf7ff;
+    text-shadow: 0 0 14px rgba(150, 220, 255, 0.9);
+    background: linear-gradient(180deg, #2d6fe0, #1a3f9e);
+    border: 2px solid rgba(140, 215, 255, 0.85);
+    box-shadow: 0 0 30px rgba(60, 150, 255, 0.55), inset 0 0 20px rgba(150, 220, 255, 0.35);
+    clip-path: polygon(24px 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 24px 100%, 0 50%);
+  }
+  .hud-launch:hover:not(:disabled) { filter: brightness(1.2); transform: translateY(-1px); }
+  .hud-launch:disabled { filter: grayscale(0.7) brightness(0.7); cursor: not-allowed; }
+  .hud-progress { height: 8px; background: rgba(30, 60, 120, 0.6); border: 1px solid rgba(94, 200, 255, 0.3); }
+  .hud-progress > span { display: block; height: 100%; background: linear-gradient(90deg, #3a8cff, #6ee0ff); box-shadow: 0 0 10px rgba(94, 200, 255, 0.7); }
+  .hud-code {
+    background: rgba(3, 10, 24, 0.85);
+    border: 1px solid rgba(94, 200, 255, 0.22);
+  }
+
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .thin-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
   .thin-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 8px; }

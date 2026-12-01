@@ -8,6 +8,8 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { LessonStatusIcon } from "@/components/learn/course-live";
+import { LessonGames } from "@/components/learn/lesson-games";
+import { gameFor } from "@/data/games";
 import { CodeBlock } from "@/components/learn/code-block";
 import { CodeRunner, Quiz } from "@/components/learn/code-runner";
 import { LessonNotes } from "@/components/learn/lesson-notes";
@@ -219,6 +221,13 @@ export default async function LessonPage({
               />
             </div>
           </section>
+
+          <LessonGames
+            gameKey={`${course.slug}/${lessonId}`}
+            game={gameFor(course, lessonId)}
+            concepts={lesson.keyConcepts}
+            missionHref={gameFor(course, lessonId) ? `/play/${course.slug}/${lessonId}` : undefined}
+          />
 
           {lesson.quiz.length > 0 && (
             <section className="mt-10">

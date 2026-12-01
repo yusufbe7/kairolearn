@@ -181,3 +181,33 @@ export interface DailyTask {
   label: string;
   done: boolean;
 }
+
+/* ---------- O'yinlar ---------- */
+
+/** Bosqichlarni to'g'ri tartibda bosish. `steps` to'g'ri tartibda yoziladi. */
+export interface SequenceGame {
+  type: "sequence";
+  title: string;
+  prompt: string;
+  steps: string[];
+  explanation: string;
+}
+
+/** Har bir kartani to'g'ri guruhga ajratish. `bucket` — buckets massividagi indeks. */
+export interface SortGame {
+  type: "sort";
+  title: string;
+  prompt: string;
+  buckets: string[];
+  cards: { text: string; bucket: number; why: string }[];
+}
+
+/** Kod ichidan xatoli qatorni topish. `bug` — 0 dan boshlanuvchi qator indeksi. */
+export interface BugGame {
+  type: "bug";
+  title: string;
+  prompt: string;
+  rounds: { code: string[]; bug: number; why: string }[];
+}
+
+export type LessonGame = SequenceGame | SortGame | BugGame;
