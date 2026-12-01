@@ -80,7 +80,7 @@ export function LiveDashboard({ courses: allCourses }: { courses: Course[] }) {
       .slice(0, 5) as typeof pairs;
 
     // Daraja: haqiqiy natijadan chiqariladi — dars ham, sarflangan vaqt ham hisobga olinadi.
-    const xp = done * 120 + s.totalMinutes * 3;
+    const xp = s.xp;
     const rank = Math.floor(xp / 1500) + 1;
     const rankFloor = (rank - 1) * 1500;
     const rankPercent = Math.round(((xp - rankFloor) / 1500) * 100);
@@ -105,7 +105,7 @@ export function LiveDashboard({ courses: allCourses }: { courses: Course[] }) {
       rankPercent,
       remainingMinutes,
     };
-  }, [allCourses, s.language, s.completed, s.activities, s.totalMinutes]);
+  }, [allCourses, s.language, s.completed, s.activities, s.totalMinutes, s.xp]);
 
   if (!s.ready) return <DashboardSkeleton />;
 

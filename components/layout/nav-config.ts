@@ -2,6 +2,7 @@ import {
   BookOpen,
   Boxes,
   ChartNoAxesColumn,
+  Gamepad2,
   LayoutGrid,
   Library,
   Route,
@@ -24,6 +25,7 @@ export const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     label: "Learn",
     items: [
       { href: "/overview", label: "Overview", icon: LayoutGrid },
+      { href: "/play", label: "Missiya markazi", icon: Gamepad2 },
       { href: "/path", label: "Learning Path", icon: Route },
       { href: "/courses", label: "Courses", icon: BookOpen },
       { href: "/practice", label: "Practice", icon: Terminal },
